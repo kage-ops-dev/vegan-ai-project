@@ -1,0 +1,11 @@
+
+services:
+  db:
+    image: postgres:18
+    container_name: vegan_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: supersecretpassword
+      POSTGRES_DB: vegan
+    ports:
+      - "5432:5432"

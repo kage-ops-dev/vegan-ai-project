@@ -1,0 +1,21 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Recipe {
+  id          Int      @id @default(autoincrement())
+  title       String
+  ingredients String   // Здесь будем хранить список ингредиентов
+  instructions String  // Здесь будет текст рецепта от ИИ
+  createdAt   DateTime @default(now())
+}
